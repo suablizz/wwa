@@ -14,8 +14,11 @@ export default {
     </div>
 
     <div class="post-footer">
-      <span>Likes: {{ p.reactions?.likes || p.reactions }}</span>
-      <span>Views: {{ p.views }}</span>
+      <div class="stats">
+        <span>Likes: {{ p.reactions?.likes || p.reactions }}</span>
+        <span>Views: {{ p.views }}</span>
+      </div>
+      <router-link :to="'/post/' + p.id" class="read-more-btn">Read More</router-link>
     </div>
 
   </div>
@@ -49,6 +52,26 @@ export default {
   color: gray;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+}
+
+.read-more-btn {
+  padding: 6px 12px;
+  background: #42b983;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: background 0.3s;
+}
+
+.read-more-btn:hover {
+  background: #359268;
 }
 </style>
 
